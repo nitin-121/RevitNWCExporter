@@ -1,0 +1,36 @@
+' Revit NWC Export Journal Template
+' ====================================
+' Copy this file, replace [MODEL_PATH], save as nwc_export_journal.txt
+' Then launch: Revit.exe "C:\Model.rvt" /journal "nwc_export_journal.txt"
+'
+' IMPORTANT: This requires the Navisworks Exporter for Revit add-in.
+' Without it, NWC export commands will fail silently.
+
+Journals use the Revit internal macro system. This template is for reference.
+For reliable automation, use the C# add-in with REVIT_NWC_AUTOEXPORT env var instead.
+
+' Journal commands (illustrative — actual syntax varies by Revit version):
+' Dim Jrn As JournalDocument
+' Set Jrn = ThisApplication.Journal
+' 
+' ' Open the model
+' Jrn.Command = "Internal"
+' Jrn.CommandId = "ID_FILE_OPEN"
+' Jrn.ParmFilePath = "[MODEL_PATH]"
+' 
+' ' Wait for model to load
+' Jrn.Command = "Internal" 
+' Jrn.CommandId = "ID_OBJECT_WAIT"
+' 
+' ' Invoke the add-in export command
+' Jrn.Command = "ExternalCommand"
+' Jrn.Data = "RevitNWCExporter.ExportCommand"
+' Jrn.AddInId = "8401A2B3-C4D5-4E6F-8A9B-0C1D2E3F4A5B"
+' 
+' ' Close Revit
+' Jrn.Command = "Internal"
+' Jrn.CommandId = "ID_APP_EXIT"
+
+' ===== PREFERRED APPROACH =====
+' Use: scripts\run_export.ps1 -RevitFile "[MODEL_PATH]" -RevitVersion [REVIT_VERSION]
+' This sets REVIT_NWC_AUTOEXPORT env var → add-in auto-runs → Revit closes.

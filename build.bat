@@ -2,40 +2,55 @@
 setlocal
 
 :: ===== Build Revit NWC Exporter =====
-:: Requires: .NET Framework 4.8 SDK (or Visual Studio)
-:: Usage:    build.bat [RevitVersion]
-::           build.bat 2025
+:: Usage: build.bat [RevitVersion]
+::        build.bat 2025
+:: Default: 2024
+::
+:: Requires: .NET Framework 4.8 SDK (Visual Studio or dotnet CLI)
+:: Downloads NuGet packages on first build.
+::
+:: Output: src\CSharp\bin\Release\RevitNWCExporter.dll
 
 set RV=%1
 if "%RV%"=="" set RV=2024
 
 echo === Building Revit NWC Exporter for Revit %RV% ===
 
-:: Find dotnet or msbuild
+:: Try dotnet first (modern)
 where dotnet >nul 2>&1
 if %errorlevel% equ 0 (
-    echo Using dotnet...
-    dotnet build "%~dp0src\RevitNWCExporter.csproj" -c Release -p:RevitVersion=%RV%
-    goto :copy
+    echo Using dotnet CLI...
+    dotnet restore "%~dp0src\CSharp\RevitNWCExporter.csproj"
+    if %errorlevel% neq 0 (
+        echo NuGet restore failed. Continuing with build anyway...
+    )
+    dotnet build "%~dp0src\CSharp\RevitNWCExporter.csproj" -c Release /p:RevitVersion=%RV%
+    if %errorlevel% equ 0 goto :success
+    goto :fallback
 )
 
-:: Fallback to msbuild
+:: Try msbuild
+:fallback
 where msbuild >nul 2>&1
 if %errorlevel% equ 0 (
-    echo Using msbuild...
-    msbuild "%~dp0src\RevitNWCExporter.csproj" /p:Configuration=Release /p:Platform=x64 /p:RevitVersion=%RV%
-    goto :copy
+    echo Using MSBuild...
+    msbuild "%~dp0src\CSharp\RevitNWCExporter.csproj" /p:Configuration=Release /p:Platform=x64 /p:RevitVersion=%RV%
+    if %errorlevel% equ 0 goto :success
 )
 
-echo ERROR: Neither dotnet nor msbuild found.
-echo Install .NET Framework SDK or Visual Studio Build Tools.
+echo.
+echo ERROR: Build failed. No .NET SDK or MSBuild found.
+echo Install Visual Studio Build Tools or .NET SDK.
+echo https://dotnet.microsoft.com/download/dotnet-framework/net48
+echo.
+echo NOTE: You can still use the Python alternative without compiling:
+echo   src\Python\nwc_export.py  (requires pyRevit in Revit)
 exit /b 1
 
-:copy
-set OUT=%~dp0dist
-if not exist "%OUT%" mkdir "%OUT%"
-copy /Y "%~dp0src\bin\Release\RevitNWCExporter.dll" "%OUT%\" >nul
-copy /Y "%~dp0config\export_config.json" "%OUT%\" >nul
-copy /Y "%~dp0scripts\RevitNWCExporter.addin" "%OUT%\" >nul
-echo Build complete: %OUT%
+:success
+echo.
+echo Build successful!
+echo Output: %~dp0src\CSharp\bin\Release\RevitNWCExporter.dll
+echo.
+echo Next: run deploy\install_addin.bat %RV% to install in Revit
 exit /b 0

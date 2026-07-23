@@ -1,0 +1,22 @@
+{
+  "_comment": "Default export profile — automatically loaded if no override specified",
+  "_profile_version": "1.0",
+
+  "extends": null,
+  "export": {
+    "output_directory": "[EXPORT_FOLDER]\\NWC",
+    "file_prefix": "",
+    "file_suffix": "_NWC",
+    "create_subfolder_per_date": true
+  },
+  "scheduling": {
+    "frequency": "daily",
+    "time": "[TASK_SCHEDULE]",
+    "days_of_week": []
+  },
+  "filters": {
+    "include_views": [],
+    "exclude_phases": [],
+    "exclude_worksets": []
+  }
+}

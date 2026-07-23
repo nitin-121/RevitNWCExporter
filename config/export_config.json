@@ -1,10 +1,36 @@
 {
-  "OutputDirectory": "",
-  "ViewNames": [],
-  "Coordinates": "Shared",
-  "ConvertElementProperties": true,
-  "DivideFileIntoLevels": false,
-  "SeparateFiles": false,
-  "Parameter": "Comments",
-  "ExportScope": "model"
+  "_comment": "Revit NWC Export Configuration — edit for your office machine",
+  "_version": "2.0",
+
+  "models": [
+    {
+      "path": "[MODEL_PATH]",
+      "name": "[MODEL_NAME]",
+      "enabled": true,
+      "views": []
+    }
+  ],
+
+  "export": {
+    "output_directory": "[EXPORT_FOLDER]",
+    "coordinates": "Shared",
+    "convert_element_properties": true,
+    "divide_file_into_levels": false,
+    "separate_files": false,
+    "parameter": "Comments",
+    "export_scope": "model",
+    "stop_on_error": false
+  },
+
+  "logging": {
+    "level": "INFO",
+    "max_log_age_days": 30,
+    "alert_on_failure": true
+  },
+
+  "safety": {
+    "min_free_disk_gb": 10,
+    "max_export_time_minutes": 60,
+    "backup_existing_nwc": true
+  }
 }
