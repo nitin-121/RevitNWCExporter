@@ -1,0 +1,10 @@
+{
+  "OutputDirectory": "",
+  "ViewNames": [],
+  "Coordinates": "Shared",
+  "ConvertElementProperties": true,
+  "DivideFileIntoLevels": false,
+  "SeparateFiles": false,
+  "Parameter": "Comments",
+  "ExportScope": "model"
+}

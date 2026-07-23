@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>NWC Exporter</Name>
+    <Assembly>RevitNWCExporter.dll</Assembly>
+    <AddInId>8401A2B3-C4D5-4E6F-8A9B-0C1D2E3F4A5B</AddInId>
+    <FullClassName>RevitNWCExporter.App</FullClassName>
+    <VendorId>RevitNWCExport</VendorId>
+    <VendorDescription>RevitNWCExport</VendorDescription>
+  </AddIn>
+</RevitAddIns>
